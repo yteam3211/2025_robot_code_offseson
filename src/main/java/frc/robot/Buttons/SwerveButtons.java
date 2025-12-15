@@ -11,6 +11,9 @@ public class SwerveButtons {
         .swervecontroller
         .touchpad()
         .onTrue(new InstantCommand(() -> robotSubsystems.drive.zeroHeading()));
+    // if (RobotBase.isSimulation()) {
+    //   SimulatedArena.getInstance().addGamePiece();
+    // }
     // robotControllers
     //     .swervecontroller
     //     .R1()

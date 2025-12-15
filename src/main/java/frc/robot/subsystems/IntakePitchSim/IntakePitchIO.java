@@ -12,6 +12,7 @@ public interface IntakePitchIO {
     public double pos = 42;
 
     public double speed = 0;
+    public double voltz = 0;
     public boolean isClosed = false;
   }
   /**

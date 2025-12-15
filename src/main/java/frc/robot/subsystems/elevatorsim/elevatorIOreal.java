@@ -76,6 +76,7 @@ public class elevatorIOreal implements elevatorIO {
   public void updateinputs(elevatorInputs new_Inputs) {
     new_Inputs.height = Centimeter.of(motor.getPosition().getValueAsDouble());
     new_Inputs.speed = MetersPerSecond.of(motor.getVelocity().getValueAsDouble() * 100);
+    new_Inputs.voltage = motor.getMotorVoltage().getValue();
     new_Inputs.is_close = m_closeSwitch.get();
   }
 
@@ -95,5 +96,10 @@ public class elevatorIOreal implements elevatorIO {
   @Override
   public void setSpeed(DoubleSupplier speed) {
     motor.set(speed.getAsDouble());
+  }
+
+  @Override
+  public void runCharacterization(double output) {
+    motor.setVoltage(output);
   }
 }

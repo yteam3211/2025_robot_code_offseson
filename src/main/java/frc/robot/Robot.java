@@ -15,9 +15,14 @@ package frc.robot;
 
 import com.pathplanner.lib.commands.PathfindingCommand;
 import com.reduxrobotics.canand.CanandEventLoop;
+import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.Threads;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
+import org.ironmaple.simulation.SimulatedArena;
+import org.ironmaple.simulation.seasonspecific.reefscape2025.Arena2025Reefscape;
+import org.ironmaple.simulation.seasonspecific.reefscape2025.ReefscapeReefBranch;
 import org.littletonrobotics.junction.LogFileUtil;
 import org.littletonrobotics.junction.LoggedRobot;
 import org.littletonrobotics.junction.Logger;
@@ -170,10 +175,25 @@ public class Robot extends LoggedRobot {
   public void testPeriodic() {}
 
   /** This function is called once when the robot is first started up. */
+  ReefscapeReefBranch[] reef = new ReefscapeReefBranch[12];
+
   @Override
-  public void simulationInit() {}
+  public void simulationInit() {
+    Arena2025Reefscape arena = new Arena2025Reefscape();
+    SimulatedArena.getInstance();
+    for (int i = 0; i < reef.length; i++) {
+      for (int j = 0; i < 4; i++) {
+        reef[i] =
+            new ReefscapeReefBranch(
+                arena, DriverStation.getAlliance().get() == Alliance.Blue, j, i);
+      }
+    }
+    SimulatedArena.overrideInstance(arena);
+  }
 
   /** This function is called periodically whilst in simulation. */
   @Override
-  public void simulationPeriodic() {}
+  public void simulationPeriodic() {
+    SimulatedArena.getInstance().simulationPeriodic();
+  }
 }

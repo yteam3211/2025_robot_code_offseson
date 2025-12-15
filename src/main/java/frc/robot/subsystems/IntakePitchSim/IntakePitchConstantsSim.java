@@ -7,7 +7,6 @@ import edu.wpi.first.wpilibj.simulation.SingleJointedArmSim;
 
 public class IntakePitchConstantsSim {
 
-  public static final double POSITION_CONVERSION_FACTOR = 0.0959435626;
   public static final NeutralModeValue NeutralMode = NeutralModeValue.Brake;
   public static final InvertedValue MOTOR_INVERTED = InvertedValue.Clockwise_Positive;
   public static int PITCH_MOTOR_ID = 60;
@@ -16,6 +15,7 @@ public class IntakePitchConstantsSim {
   public static double ARM_LENGTH = 0.043;
   public static double massInKg = 7.1;
   public static double jkgsquremeters = SingleJointedArmSim.estimateMOI(ARM_LENGTH, massInKg);
+  public static final double POSITION_CONVERSION_FACTOR = 10.6082037;
 
   public final class MotionMagicConstants {
     public static final double MOTION_MAGIC_VELOCITY = 250;

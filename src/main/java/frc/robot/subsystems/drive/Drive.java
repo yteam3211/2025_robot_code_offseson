@@ -56,6 +56,7 @@ import org.littletonrobotics.junction.Logger;
 
 public class Drive extends SubsystemBase {
   // TunerConstants doesn't include these constants, so they are declared locally
+
   static final double ODOMETRY_FREQUENCY =
       new CANBus(TunerConstants.DrivetrainConstants.CANBusName).isNetworkFD() ? 250.0 : 100.0;
   public static final double DRIVE_BASE_RADIUS =
@@ -116,7 +117,8 @@ public class Drive extends SubsystemBase {
     modules[1] = new Module(frModuleIO, 1, TunerConstants.FrontRight);
     modules[2] = new Module(blModuleIO, 2, TunerConstants.BackLeft);
     modules[3] = new Module(brModuleIO, 3, TunerConstants.BackRight);
-
+    // SignalLogger.setPath("u/logsignal");
+    // SignalLogger.start();
     // Usage reporting for swerve template
     HAL.report(tResourceType.kResourceType_RobotDrive, tInstances.kRobotDriveSwerve_AdvantageKit);
 
@@ -151,10 +153,14 @@ public class Drive extends SubsystemBase {
             new SysIdRoutine.Config(
                 null,
                 null,
-                Second.of(4),
-                (state) -> Logger.recordOutput("Drive/SysIdState", state.toString())),
+                Second.of(5),
+                (state) -> Logger.recordOutput("drive/sysid", state.toString())),
             new SysIdRoutine.Mechanism(
-                (voltage) -> runCharacterization(voltage.in(Volts)), null, this));
+                (voltage) -> {
+                  runCharacterization(voltage.in(Volts));
+                },
+                null,
+                this));
   }
 
   @Override
@@ -375,5 +381,13 @@ public class Drive extends SubsystemBase {
       new Translation2d(TunerConstants.BackLeft.LocationX, TunerConstants.BackLeft.LocationY),
       new Translation2d(TunerConstants.BackRight.LocationX, TunerConstants.BackRight.LocationY)
     };
+  }
+
+  public void joystickDriveRobotRelitve(double x, double y, double rot) {
+    SwerveModuleState state =
+        new SwerveModuleState(MetersPerSecond.of(x + y), Rotation2d.fromRotations(rot));
+    for (var module : modules) {
+      module.runSetpoint(state);
+    }
   }
 }

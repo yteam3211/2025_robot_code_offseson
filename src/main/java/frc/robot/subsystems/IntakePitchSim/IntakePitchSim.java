@@ -4,9 +4,17 @@
 
 package frc.robot.subsystems.IntakePitchSim;
 
+import static edu.wpi.first.units.Units.Second;
+import static edu.wpi.first.units.Units.Volt;
+import static edu.wpi.first.units.Units.Volts;
+
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Config;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Mechanism;
 import frc.lib.util.LimelightHelpers;
 import frc.robot.states.IntakePitchstate;
 import java.util.function.BooleanSupplier;
@@ -17,10 +25,19 @@ public class IntakePitchSim extends SubsystemBase {
   IntakePitchstate state = IntakePitchstate.ZERO_POSITION;
   IntakePitchInputsAutoLogged inputs = new IntakePitchInputsAutoLogged();
   IntakePitchIO io;
+  SysIdRoutine sysIdRoutine;
   /** Creates a new ArmPitchSim. */
   public IntakePitchSim(IntakePitchIO io) {
     this.io = io;
-    this.setDefaultCommand(defualtCommand());
+    sysIdRoutine =
+        new SysIdRoutine(
+            new Config(
+                Volts.of(0.5).per(Second),
+                Volts.of(2),
+                Second.of(1),
+                (state) -> Logger.recordOutput("IntakePitch/sysid", state.toString())),
+            new Mechanism((Volts) -> io.setSpeedPos(Volts.in(Volt)), null, this));
+    // this.setDefaultCommand(defualtCommand());
   }
 
   @Override
@@ -34,6 +51,14 @@ public class IntakePitchSim extends SubsystemBase {
   @Override
   public void simulationPeriodic() {
     io.updateArmPitch();
+  }
+
+  public Command sysidquasistatic(Direction direction) {
+    return this.runOnce(() -> io.setSpeedPos(0)).andThen(sysIdRoutine.quasistatic(direction));
+  }
+
+  public Command sysiddynamic(Direction direction) {
+    return this.runOnce(() -> io.setSpeedPos(0)).andThen(sysIdRoutine.dynamic(direction));
   }
 
   public void needflipreef() {

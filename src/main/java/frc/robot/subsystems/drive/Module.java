@@ -13,6 +13,8 @@
 
 package frc.robot.subsystems.drive;
 
+import static edu.wpi.first.units.Units.RadiansPerSecond;
+
 import com.ctre.phoenix6.configs.CANcoderConfiguration;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.swerve.SwerveModuleConstants;
@@ -20,6 +22,7 @@ import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.kinematics.SwerveModulePosition;
 import edu.wpi.first.math.kinematics.SwerveModuleState;
 import edu.wpi.first.math.util.Units;
+import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
 import org.littletonrobotics.junction.Logger;
@@ -92,6 +95,8 @@ public class Module {
   public void runCharacterization(double output) {
     io.setDriveOpenLoop(output);
     io.setTurnPosition(new Rotation2d());
+    // io.setDriveOpenLoop(0.0);
+    // io.setTurnOpenLoop(output);
   }
 
   /** Disables all outputs to motors. */
@@ -99,7 +104,10 @@ public class Module {
     io.setDriveOpenLoop(0.0);
     io.setTurnOpenLoop(0.0);
   }
-
+  /** Returns the current turn velocity of the module. */
+  public AngularVelocity getAngularVelocity() {
+    return RadiansPerSecond.of(inputs.turnVelocityRadPerSec);
+  }
   /** Returns the current turn angle of the module. */
   public Rotation2d getAngle() {
     return inputs.turnPosition;

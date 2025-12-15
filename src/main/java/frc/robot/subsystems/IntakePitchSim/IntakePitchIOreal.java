@@ -30,6 +30,7 @@ public class IntakePitchIOreal implements IntakePitchIO {
     feedbackConfigsspin.SensorToMechanismRatio = IntakePitchConstantsSim.POSITION_CONVERSION_FACTOR;
     MotorOutputConfigs motorOutputConfigsspin = talonFXConfigurationspin.MotorOutput;
     motorOutputConfigsspin.NeutralMode = IntakePitchConstantsSim.NeutralMode;
+
     motorOutputConfigsspin.Inverted = IntakePitchConstantsSim.MOTOR_INVERTED;
     MotionMagicConfigs motionMagicConfigsspin = talonFXConfigurationspin.MotionMagic;
     motionMagicConfigsspin.MotionMagicCruiseVelocity =
@@ -68,11 +69,12 @@ public class IntakePitchIOreal implements IntakePitchIO {
     inputs.pos = m_Pitch.getPosition().getValue().in(Degree);
     inputs.speed = m_Pitch.getVelocity().getValue().in(DegreesPerSecond);
     inputs.isClosed = m_DigitalInput.get();
+    inputs.voltz = m_Pitch.getMotorVoltage().getValueAsDouble();
   }
 
   @Override
   public void setSpeedPos(double speed) {
-    m_Pitch.set(speed);
+    m_Pitch.setVoltage(speed);
   }
 
   @Override

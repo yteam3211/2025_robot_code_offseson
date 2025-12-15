@@ -141,4 +141,9 @@ public class elevatorIOsim implements elevatorIO {
   public void setMotorHeight(double height) {
     elevatorSim.setState(height, 0);
   }
+
+  @Override
+  public void runCharacterization(double output) {
+    m_master.setVoltage(output);
+  }
 }

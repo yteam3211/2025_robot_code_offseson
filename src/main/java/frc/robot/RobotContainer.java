@@ -18,13 +18,8 @@ import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.PS5Controller;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
-import frc.lib.util.DriveToPointFactory;
-import frc.robot.Buttons.SubButton;
 import frc.robot.Buttons.SwerveButtons;
 import frc.robot.Buttons.defaultbutton;
-import frc.robot.commands.ArmCommands;
-import frc.robot.commands.IntakeCommands;
-import frc.robot.commands.ScoreCommands;
 import frc.robot.commands.swerve.DriveCommands2;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
@@ -41,10 +36,10 @@ public class RobotContainer {
   // Controller
   protected Controller controller;
 
-  protected IntakeCommands intakeCommands;
-  protected ArmCommands armCommands;
-  protected ScoreCommands scoreCommands;
-  protected DriveToPointFactory driveToPointFactory;
+  // protected IntakeCommands intakeCommands;
+  // protected ArmCommands armCommands;
+  // protected ScoreCommands scoreCommands;
+  // protected DriveToPointFactory driveToPointFactory;
   // Dashboard inputs
   private final LoggedDashboardChooser<Command> autoChooser;
   // private SwerveSubsystem swerveSubsystem = new SwerveSubsystem();
@@ -53,23 +48,22 @@ public class RobotContainer {
     subsystems = new RobotSubsystems();
     controller = new Controller();
 
-    intakeCommands =
-        new IntakeCommands(
-            subsystems.IntakeGriper, subsystems.IntakePitchSim, subsystems.intakeindexer);
+    // intakeCommands =
+    //     new IntakeCommands(
+    //         subsystems.IntakeGriper, subsystems.IntakePitchSim, subsystems.intakeindexer);
     // driveToPointFactory = new DriveToPointFactory(subsystems.drive);
-    armCommands =
-        new ArmCommands(
-            subsystems.ArmGriper,
-            subsystems.armpitch,
-            subsystems.elevator2,
-            subsystems.IntakeGriper,
-            subsystems.IntakePitchSim);
-    scoreCommands =
-        new ScoreCommands(
-            armCommands, intakeCommands, driveToPointFactory, subsystems.ClimbSubsystem);
+    // armCommands =
+    //     new ArmCommands(
+    //         subsystems.ArmGriper,
+    //         subsystems.armpitch,
+    //         subsystems.elevator2,
+    //         subsystems.IntakeGriper,
+    //         subsystems.IntakePitchSim);
+    // scoreCommands =
+    //     new ScoreCommands(
+    //         armCommands, intakeCommands, driveToPointFactory, subsystems.ClimbSubsystem);
     // Set up auto routines
     autoChooser = new LoggedDashboardChooser<>("Auto Choices", AutoBuilder.buildAutoChooser());
-
     // Configure the button bindings
     configureButtonBindings();
   }
@@ -82,29 +76,14 @@ public class RobotContainer {
    */
   private boolean isdriver = true;
 
-  // private ArmPitchSim armPitchSim = new ArmPitchSim(new ArmPitchIOSim());
-  // private elevator2 elevator2 = new elevator2(new elevatorIOsim());
-  // private elevator2 elevetor = new elevator2(new elevatorIOreal());
-  // private SwerveSubsystem swerverSubsystem = new SwerveSubsystem();
-
   private void configureButtonBindings() {
     if (isdriver) {
       // driverButtom.loadButtons(controller, scoreCommands);
-      SubButton.loadButtons(controller, scoreCommands);
+      // SubButton.loadButtons(controller, scoreCommands);
       SwerveButtons.loadButtons(controller, subsystems);
       defaultbutton.loadButtons(controller, subsystems);
-      // controller
-      //     .swervecontroller
-      //     .triangle()
-      //     .whileTrue(
-      //         DriveCommands.joystickDriveAtAngle(
-      //             subsystems.drive, () -> 0, () -> 1, () -> Rotation2d.fromDegrees(0)));
     } else {
-      // controller
-      //     .swervecontroller
-      //     .triangle()
-      //
-      // .onTrue(subsystems.IntakePitchSim.changestateCommand(IntakePitchstate.INTAKE_POSITION));
+
     }
     autoChooser.addOption(
         "Drive Wheel Radius Characterization",

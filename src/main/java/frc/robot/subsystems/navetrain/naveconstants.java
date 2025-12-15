@@ -29,7 +29,7 @@ public class naveconstants {
     public static final double MOTION_MAGIC_ACCELERATION = 0;
     public static final double MOTION_MAGIC_JERK = 0;
 
-    public static final double MOTOR_KS = 0; // TODO INITILIZE THESE VALUES
+    public static final double MOTOR_KS = 0.25; // TODO INITILIZE THESE VALUES
     public static final double MOTOR_KA = 0;
     public static final double MOTOR_KV = 0;
     public static final double MOTOR_KG = 0;
