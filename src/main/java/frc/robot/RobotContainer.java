@@ -17,10 +17,11 @@ import com.pathplanner.lib.auto.AutoBuilder;
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.PS5Controller;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.Buttons.SwerveButtons;
 import frc.robot.Buttons.defaultbutton;
-import frc.robot.commands.swerve.DriveCommands2;
+import frc.robot.commands.swerve.DriveCommands;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
 /**
@@ -82,15 +83,22 @@ public class RobotContainer {
       // SubButton.loadButtons(controller, scoreCommands);
       SwerveButtons.loadButtons(controller, subsystems);
       defaultbutton.loadButtons(controller, subsystems);
+      controller
+          .swervecontroller
+          .triangle()
+          .onTrue(
+              Commands.runOnce(() -> subsystems.drive.runCharacterization(12))
+                  .andThen(Commands.waitSeconds(1))
+                  .andThen(Commands.runOnce(() -> subsystems.drive.runCharacterization(0))));
     } else {
 
     }
     autoChooser.addOption(
         "Drive Wheel Radius Characterization",
-        DriveCommands2.wheelRadiusCharacterization(subsystems.drive));
+        DriveCommands.wheelRadiusCharacterization(subsystems.drive));
     autoChooser.addOption(
         "Drive Simple FF Characterization",
-        DriveCommands2.feedforwardCharacterization(subsystems.drive));
+        DriveCommands.feedforwardCharacterization(subsystems.drive));
     autoChooser.addOption(
         "Drive SysId (Quasistatic Forward)",
         subsystems.drive.sysIdQuasistatic(SysIdRoutine.Direction.kForward));

@@ -3,7 +3,7 @@ package frc.robot.Buttons;
 import edu.wpi.first.wpilibj2.command.button.CommandPS5Controller;
 import frc.robot.Controller;
 import frc.robot.RobotSubsystems;
-import frc.robot.commands.swerve.DriveCommands2;
+import frc.robot.commands.swerve.DriveCommands;
 
 public class defaultbutton {
 
@@ -21,7 +21,7 @@ public class defaultbutton {
     //         () -> -driverController.getRightX(),
     //         () -> false));
     robotSubsystems.drive.setDefaultCommand(
-        DriveCommands2.joystickDrive(
+        DriveCommands.joystickDrive(
             robotSubsystems.drive,
             () -> -driverController.getLeftY(),
             () -> -driverController.getLeftX(),

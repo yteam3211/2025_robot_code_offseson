@@ -15,7 +15,6 @@ import frc.lib.util.ReefSidePosition;
 import frc.robot.states.ClimbPosition;
 import frc.robot.subsystems.climb.ClimbSubsystem;
 import java.util.function.BooleanSupplier;
-import java.util.function.Supplier;
 
 public class ScoreCommands {
   public static final Command ScoreL4 = null;
@@ -133,9 +132,9 @@ public class ScoreCommands {
     return Commands.runOnce(m_callback);
   }
 
-  public Command testPidAuto(Supplier<Pose2d> newpose) {
-    return driveToPointFactory.fineAlign(newpose);
-  }
+  // public Command testPidAuto(Supplier<Pose2d> newpose) {
+  //   return driveToPointFactory.fineAlign(newpose);
+  // }
 
   public Command alegelowCommand() {
     return armCommands

@@ -15,6 +15,8 @@ package frc.robot;
 
 import com.pathplanner.lib.commands.PathfindingCommand;
 import com.reduxrobotics.canand.CanandEventLoop;
+import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.Threads;
@@ -71,11 +73,12 @@ public class Robot extends LoggedRobot {
       case SIM:
         //     // Running a physics simulator, log to NT
         Logger.addDataReceiver(new NT4Publisher());
+        Logger.addDataReceiver(new WPILOGWriter());
         break;
 
       case REPLAY:
         //     // Replaying a log, set up replay source
-        setUseTiming(true); // Run as fast as possible
+        setUseTiming(false); // Run as fast as possible
         String logPath = LogFileUtil.findReplayLog();
         Logger.setReplaySource(new WPILOGReader(logPath));
         Logger.addDataReceiver(new WPILOGWriter(LogFileUtil.addPathSuffix(logPath, "_sim")));
@@ -115,7 +118,9 @@ public class Robot extends LoggedRobot {
   // public static double lastdegrees = 0;
   /** This function is called once when the robot is disabled. */
   @Override
-  public void disabledInit() {}
+  public void disabledInit() {
+    robotContainer.subsystems.drive.setPose(new Pose2d(3, 3, new Rotation2d()));
+  }
   /** This function is called periodically when disabled. */
   @Override
   public void disabledPeriodic() {

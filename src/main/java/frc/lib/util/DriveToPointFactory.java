@@ -6,55 +6,57 @@ import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.units.Units;
 import edu.wpi.first.wpilibj2.command.Command;
-import frc.robot.commands.swerve.DriveCommands2;
+import frc.robot.commands.swerve.DriveCommands;
 import frc.robot.subsystems.drive.Drive;
+import frc.robot.subsystems.drive.TunerConstants;
+
 import java.util.function.Supplier;
 
 public class DriveToPointFactory {
-  private final Drive Drive;
+  private final Drive drive;
 
   public DriveToPointFactory(Drive Drive) {
-    this.Drive = Drive;
+    this.drive = Drive;
   }
 
   /** PathPlanner constraints for auto-driving */
   private PathConstraints getConstraints() {
     return new PathConstraints(
-        2, // 3.0
-        3, // 4.0 // max vel, accel (m/s, m/s^2)
+        drive.getMaxLinearSpeedMetersPerSec(), // 3.0
+        drive.getFFCharacterizationVelocity(), // 4.0 // max vel, accel (m/s, m/s^2)
         Units.Degrees.of(540).in(Units.Radians), // max ang vel rad/s
         Units.Degrees.of(720).in(Units.Radians) // max ang accel rad/s^2
         );
   }
 
-  public Command fineAlign(Supplier<Pose2d> Target) {
+  private Command fineAlign(Supplier<Pose2d> Target) {
     // if (DriverStation.getAlliance().get() == Alliance.Red) {
     //   Target = Target.div(-1);
     // }
-    PIDController xPID = new PIDController(5, 0, 0);
-    PIDController yPID = new PIDController(5, 0, 0);
+    PIDController xPID = new PIDController(2, 0, 0);
+    PIDController yPID = new PIDController(2, 0, 0);
     PIDController rotPID = new PIDController(5, 0, 0);
     rotPID.enableContinuousInput(-Math.PI, Math.PI);
 
-    return Drive.run(
+    return drive.run(
             () -> {
-              Pose2d current = Drive.getPose();
+              Pose2d current = drive.getPose();
               double xOut = xPID.calculate(current.getX(), Target.get().getY());
               double yOut = yPID.calculate(current.getY(), Target.get().getY());
               double rotOut =
                   rotPID.calculate(
                       current.getRotation().getRadians(), Target.get().getRotation().getRadians());
 
-              DriveCommands2.joystickDrive(Drive, () -> xOut, () -> yOut, () -> rotOut);
+              DriveCommands.joystickDrive(drive, () -> xOut, () -> yOut, () -> rotOut);
             })
         .until(
             () -> {
-              Pose2d error = Target.get().relativeTo(Drive.getPose());
+              Pose2d error = Target.get().relativeTo(drive.getPose());
               return Math.abs(error.getX()) < 0.2
                   && Math.abs(error.getY()) < 0.2
-                  && Math.abs(error.getRotation().getRadians()) < Math.toRadians(3);
+                  && Math.abs(error.getRotation().getDegrees()) < 2;
             })
-        .finallyDo(() -> Drive.stop());
+        .finallyDo(() -> drive.stop());
   }
 
   /** Builds a full drive-to-pose command (pathfind + PID settle) */

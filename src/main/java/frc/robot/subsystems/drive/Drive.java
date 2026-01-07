@@ -16,6 +16,7 @@ package frc.robot.subsystems.drive;
 import static edu.wpi.first.units.Units.*;
 
 import com.ctre.phoenix6.CANBus;
+import com.ctre.phoenix6.hardware.CANcoder;
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.config.ModuleConfig;
 import com.pathplanner.lib.config.PIDConstants;
@@ -104,7 +105,8 @@ public class Drive extends SubsystemBase {
         new SwerveModulePosition()
       };
   private SwerveDrivePoseEstimator poseEstimator =
-      new SwerveDrivePoseEstimator(kinematics, rawGyroRotation, lastModulePositions, new Pose2d());
+      new SwerveDrivePoseEstimator(
+          kinematics, rawGyroRotation, lastModulePositions, new Pose2d(3, 3, new Rotation2d()));
 
   public Drive(
       GyroIO gyroIO,
@@ -389,5 +391,16 @@ public class Drive extends SubsystemBase {
     for (var module : modules) {
       module.runSetpoint(state);
     }
+  }
+
+  public void resetOffset() {
+    for (int i = 1; i <= 4; i++) {
+      var cancoder = new CANcoder(i, TunerConstants.kCANBus);
+      cancoder.setPosition(0);
+    }
+  }
+
+  public Command resetOffsetCommand() {
+    return this.runOnce(() -> resetOffset());
   }
 }

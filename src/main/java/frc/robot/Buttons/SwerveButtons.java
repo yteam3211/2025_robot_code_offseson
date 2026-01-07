@@ -5,12 +5,14 @@ import frc.robot.Controller;
 import frc.robot.RobotSubsystems;
 
 public class SwerveButtons {
-
   public static void loadButtons(Controller robotControllers, RobotSubsystems robotSubsystems) {
     robotControllers
         .swervecontroller
         .touchpad()
         .onTrue(new InstantCommand(() -> robotSubsystems.drive.zeroHeading()));
+    robotControllers.subcontroller.circle().onTrue(robotSubsystems.drive.resetOffsetCommand());
+    robotControllers.swervecontroller.triangle().whileTrue(robotSubsystems.autoAlign.getCommand());
+
     // if (RobotBase.isSimulation()) {
     //   SimulatedArena.getInstance().addGamePiece();
     // }
